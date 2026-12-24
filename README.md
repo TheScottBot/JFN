@@ -101,6 +101,25 @@ while they run.
 test/phone.sh
 ```
 
+### Continuous integration
+
+Every push and pull request to GitHub runs two jobs:
+
+- **checks** runs `build.sh`, the hook tests and the commit message rules.
+- **f-droid** uses F-Droid's own tools to check the recipe in
+  `fdroid/fyi.punkdev.jfn.yml`, scan for anything that isn't free software and
+  build the app from a fresh clone.
+
+To run the F-Droid job yourself, with `fdroidserver` from pip and Gradle at the
+version in `gradle/wrapper/gradle-wrapper.properties`:
+
+```bash
+test/fdroid.sh
+```
+
+For a new version, change `versionName` and `versionCode` in both
+`app/build.gradle.kts` and the recipe. The F-Droid job fails if they differ.
+
 ### Git hooks
 
 Turn them on once per clone:

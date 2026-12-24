@@ -1,0 +1,74 @@
+# Runs on every push and pull request. No job sees a signing key, so none can make a signed release.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Actions are pinned to full commit hashes so a moved tag cannot change what runs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Full history, for the commit message rules.
+          fetch-depth: 0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+      - name: Install the Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0"
+      # Also checks the Gradle wrapper jar against Gradle's published checksums.
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          validate-wrappers: true
+          # The default 'enhanced' cache is a proprietary component; 'basic' is the MIT licensed one.
+          cache-provider: basic
+      - name: Test, lint and build
+        run: ./build.sh
+      - name: Test the git hooks
+        run: sh .githooks/tests/test-hooks.sh
+      # A pull request is checked up to its own head, not the merge commit made for it.
+      - name: Check commit messages
+        run: sh .githooks/check-history.sh "${PULL_REQUEST_HEAD:-HEAD}"
+        env:
+          PULL_REQUEST_HEAD: ${{ github.event.pull_request.head.sha }}
+
+  f-droid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      # The Java version in Debian stable, which F-Droid builds on.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install the Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0"
+      # F-Droid uses its own Gradle, never the wrapper in the repository.
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          gradle-version: wrapper
+          cache-provider: basic
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install F-Droid's tools
+        run: pip install fdroidserver==2.4.6
+      - name: Check, scan and build as F-Droid does
+        run: test/fdroid.sh

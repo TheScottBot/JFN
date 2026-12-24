@@ -3,8 +3,6 @@
 hook_name=pre-push
 . "$(git rev-parse --show-toplevel)/.githooks/library.sh"
 
-# Commits up to and including this one predate the message rules.
-baseline=3577061
 main_commit=""
 is_absent() { case $1 in *[!0]*) return 1 ;; esac; }
 
@@ -13,7 +11,7 @@ while read -r local_ref local_id remote_ref remote_id; do
         refs/heads/main)
             is_absent "$local_id" && refuse "deleting main"
             main_commit=$local_id
-            range_start=$baseline
+            range_start=$(cat "$repository_root/.githooks/history-baseline")
             if ! is_absent "$remote_id"; then
                 git cat-file -e "$remote_id^{commit}" 2>/dev/null ||
                     refuse "the remote's main has commits that are not here: fetch and rebase first"
@@ -31,10 +29,7 @@ done
 commits=$(git rev-list --reverse "$range_start..$main_commit")
 # Nothing after the baseline, such as the first push of the README alone, means nothing to check.
 [ -n "$commits" ] || exit 0
-for commit in $commits; do
-    git log -1 --format=%B "$commit" | sh "$repository_root/.githooks/check-message.sh" ||
-        refuse "the message of $(git log -1 --format='%h %s' "$commit")"
-done
+sh "$repository_root/.githooks/check-history.sh" "$main_commit" "$range_start" || refuse "a commit message breaks the rules"
 copy_commit "$main_commit"
 say "checking main at $(git rev-parse --short "$main_commit")"
 build_copy

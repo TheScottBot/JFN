@@ -31,14 +31,14 @@ git init -q -b main "$work/repo"
 cd "$work/repo"
 git config user.name Test; git config user.email test@example.invalid; git config commit.gpgsign false
 echo 'exit 0' >build.sh; git add .; git commit -qm 'Initial commit'
-mkdir .githooks; mkdir .githooks/tests; echo 'exit 0' >.githooks/tests/test-hooks.sh; cp "$hooks"/library.sh "$hooks"/check-message.sh "$hooks"/commit-msg "$hooks"/pre-commit "$hooks"/pre-push .githooks/
-sed -i.old "s/^baseline=.*/baseline=$(git rev-parse HEAD)/" .githooks/pre-push; rm .githooks/pre-push.old
+mkdir .githooks; mkdir .githooks/tests; echo 'exit 0' >.githooks/tests/test-hooks.sh; cp "$hooks"/library.sh "$hooks"/check-message.sh "$hooks"/check-history.sh "$hooks"/commit-msg "$hooks"/pre-commit "$hooks"/pre-push .githooks/
+git rev-parse HEAD >.githooks/history-baseline
 git config core.hooksPath .githooks; git remote add origin "$work/remote"; git add .
 commit() { git commit -q -m "$1" -m "Body."; }
 
 git init -q --bare "$work/empty"
 git rm -q --cached build.sh; git commit -q --no-verify --amend -m 'Initial commit'
-sed -i.old "s/^baseline=.*/baseline=$(git rev-parse HEAD)/" .githooks/pre-push; rm .githooks/pre-push.old
+git rev-parse HEAD >.githooks/history-baseline
 label='first push of a commit with nothing to build'; good git push -q "$work/empty" main
 git add .
 label='good commit'; good commit 'feat(app): one'

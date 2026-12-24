@@ -1,0 +1,28 @@
+AntiFeatures:
+  NonFreeDep:
+    en-US: Needs the proprietary Wahoo app, which sends the location to the ELEMNT.
+Categories:
+  - Navigation
+  - Sports & Health
+License: MIT
+AuthorName: TheScottBot
+SourceCode: https://github.com/TheScottBot/JFN
+IssueTracker: https://github.com/TheScottBot/JFN/issues
+
+AutoName: Just Fucking Navigate
+
+RepoType: git
+Repo: https://github.com/TheScottBot/JFN.git
+
+Builds:
+  - versionName: 1.0.0
+    versionCode: 1
+    commit: v1.0.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.0.0
+CurrentVersionCode: 1
