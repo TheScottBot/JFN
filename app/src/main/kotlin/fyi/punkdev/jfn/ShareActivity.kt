@@ -1,4 +1,4 @@
-package local.roamshare
+package fyi.punkdev.jfn
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -20,7 +20,7 @@ class ShareActivity : Activity() {
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         setContentView(TextView(this).apply {
-            text = "Finding destination…"
+            setText(R.string.finding)
             setPadding(64, 64, 64, 64)
         })
 
@@ -78,6 +78,6 @@ class ShareActivity : Activity() {
     }
 
     private companion object {
-        const val TAG = "RoamShare"
+        const val TAG = "JFN"
     }
 }

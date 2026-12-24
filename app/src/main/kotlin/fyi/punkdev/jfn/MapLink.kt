@@ -1,4 +1,4 @@
-package local.roamshare
+package fyi.punkdev.jfn
 
 import java.net.URI
 import java.net.URLDecoder

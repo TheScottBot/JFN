@@ -1,4 +1,4 @@
-package local.roamshare
+package fyi.punkdev.jfn
 
 /** Could not find a destination; the message is shown to the rider. */
 class Failure(override val message: String) : Exception(message)

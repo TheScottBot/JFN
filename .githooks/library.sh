@@ -34,7 +34,7 @@ copy_commit() {
 build_copy() {
     [ -f "$copy_directory/tree/build.sh" ] || refuse "build.sh is missing from what is being checked"
     if ! (cd "$copy_directory/tree" && unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE &&
-        zsh ./build.sh </dev/null) >"$copy_directory/log" 2>&1; then
+        sh ./build.sh </dev/null) >"$copy_directory/log" 2>&1; then
         grep -v '^WARNING' "$copy_directory/log" >&2
         refuse "the build or its checks failed"
     fi

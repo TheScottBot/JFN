@@ -32,19 +32,21 @@ It also takes Apple Maps links that contain coordinates, `geo:` links and plain
 
 ## Installing
 
-You need a Mac with Android Studio, a JDK, Android SDK platform 34 and build
-tools 36.0.0, and a phone with USB debugging on. There is no Gradle project.
+You need a JDK, the Android SDK with platform 37, and a phone with USB debugging
+on. Gradle fetches everything else.
 
 ```bash
-./build.sh
+ANDROID_HOME="$HOME/Library/Android/sdk" ./gradlew installDebug
 ```
 
-```bash
-adb install -r build/roamshare.apk
-```
+This build is signed with your Android debug key. A build from another machine
+has a different key, so uninstall the old one first.
 
-The app is signed with your Android debug key. A build from another machine has
-a different key, so uninstall the old one first.
+### Release builds
+
+`./gradlew assembleRelease` makes an unsigned app, unless there is a key called
+`jfn` in `~/Keystores/jfn-release.jks` and its password is in
+`JFN_KEYSTORE_PASSWORD`. Then it is signed.
 
 ## How it works
 
@@ -67,13 +69,21 @@ coordinates. Place names go to Android's geocoder, which is Google's on most pho
 
 ## Working on it
 
+The code is in `app/src/main/kotlin/fyi/punkdev/jfn`.
+
 | File | Job |
 |---|---|
-| `src/.../MapLink.kt` | Reads links and text. No network, no Android |
-| `src/.../Resolver.kt` | Decides how a share becomes a destination |
-| `src/.../ShareActivity.kt` | The Android part: network, geocoder, opening Wahoo |
+| `MapLink.kt` | Reads links and text. No network, no Android |
+| `Resolver.kt` | Decides how a share becomes a destination |
+| `ShareActivity.kt` | The Android part: network, geocoder, opening Wahoo |
 
 ### Tests
+
+`build.sh` runs every check, including Android lint, then builds the app.
+
+```bash
+./build.sh
+```
 
 From many and fast to few and slow:
 
@@ -81,7 +91,7 @@ From many and fast to few and slow:
 |---|---|---|
 | Parser | Every link format, on its own | every build |
 | Lookup | Redirects, consent and choosing a match, with a fake web and geocoder | every build |
-| App | The built APK: share list entry, names, permissions | every build |
+| App | The built release APK: app ID, share list entry, names, permissions | every build |
 | Phone | The real app opening Wahoo's real prompt | by hand |
 
 The phone tests open and close Wahoo's prompt three times. Don't tap Navigate
@@ -109,3 +119,7 @@ git config core.hooksPath .githooks
 ```bash
 sh .githooks/tests/test-hooks.sh
 ```
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

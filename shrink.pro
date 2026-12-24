@@ -1,3 +1,0 @@
--keep class local.roamshare.ShareActivity { <init>(); }
--dontobfuscate
--dontwarn org.jetbrains.annotations.**

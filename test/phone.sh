@@ -14,7 +14,7 @@ prompt_shows() {
     adb shell 'uiautomator dump /sdcard/jfn.xml >/dev/null; cat /sdcard/jfn.xml; rm -f /sdcard/jfn.xml' |
         grep -qF 'Share location to ELEMNT?'
 }
-share() { adb shell "am start -n local.roamshare/.ShareActivity $1" >/dev/null; sleep 2; }
+share() { adb shell "am start -n fyi.punkdev.jfn/.ShareActivity $1" >/dev/null; sleep 2; }
 opens() {
     share "$2"
     if prompt_shows || prompt_shows; then echo "ok: $1"; adb shell input keyevent KEYCODE_BACK; sleep 2
