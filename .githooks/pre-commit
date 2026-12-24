@@ -1,0 +1,8 @@
+#!/bin/sh
+# Tests and builds exactly what is staged.
+hook_name=pre-commit
+. "$(git rev-parse --show-toplevel)/.githooks/library.sh"
+copy_index
+say "checking the staged files"
+build_copy
+say "every check passed"

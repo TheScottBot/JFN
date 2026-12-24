@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launchers show only the middle 72 units and may crop them to a circle,
+     so the outline is a ring that touches that circle's edge. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="@color/outline" android:strokeWidth="4.5"
+        android:pathData="M54,20.25a33.75,33.75 0,1 0,0.01 0z" />
+    <path android:fillColor="@color/primary" android:strokeColor="@color/primary"
+        android:strokeWidth="5" android:strokeLineJoin="round"
+        android:pathData="M54,35L68,69L54,62L40,69z" />
+</vector>

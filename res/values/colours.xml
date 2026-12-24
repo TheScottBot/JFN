@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Thyme theme: tfii/shared/theme/thyme.json -->
+<resources>
+    <color name="panel">#12131c</color>
+    <color name="outline">#f59ef3</color>
+    <color name="primary">#f894f8</color>
+</resources>

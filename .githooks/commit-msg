@@ -1,0 +1,10 @@
+#!/bin/sh
+# Checks the message git is about to record. The README lists the rules.
+set -eu
+hooks=$(git rev-parse --show-toplevel)/.githooks
+# Drop what git will strip: everything from the scissors line, then comments.
+draft=$(sed '/^# -* >8 -*$/,$d' "$1" | grep -v '^#' || true)
+case $draft in
+    "fixup! "* | "squash! "* | "amend! "*) exit 0 ;;
+esac
+printf '%s\n' "$draft" | sh "$hooks/check-message.sh"
