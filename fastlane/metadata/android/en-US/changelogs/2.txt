@@ -1,0 +1,1 @@
+First version on F-Droid. The app works the same as 1.0.0.

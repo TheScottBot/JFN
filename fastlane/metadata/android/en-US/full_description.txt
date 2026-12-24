@@ -1,0 +1,21 @@
+Share a place from Google Maps and send it straight to your Wahoo ELEMNT. No making a route, saving the route, sending the route, then using the route.
+
+The Wahoo app can already send a place to an ELEMNT, but it often can't read the links Google Maps shares and shows "Oops!". JFN works out where the place is, then opens Wahoo's own prompt with the location filled in.
+
+<b>How to use it</b>
+
+1. In Google Maps, open a place and tap Share.
+2. Choose JFN.
+3. Tap Navigate when Wahoo asks.
+
+JFN has no icon in the app drawer. It only appears in the share list. It also takes geo: links, Apple Maps links that contain coordinates, and plain latitude and longitude.
+
+<b>What you need</b>
+
+The Wahoo app, with your ELEMNT already paired. It has been tested with an ELEMNT ROAM 3 and version 7.7.0 of the Wahoo app. JFN uses a link that Wahoo doesn't document, so an update to their app could break it.
+
+<b>Privacy</b>
+
+Internet is the only permission. There are no ads, accounts or analytics. JFN opens the Google link you shared to find the place. If the link has no coordinates, it looks up the place name with your phone's geocoder, which is Google's on most phones.
+
+JFN is not made or endorsed by Wahoo or Google.

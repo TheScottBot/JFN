@@ -32,6 +32,13 @@ It also takes Apple Maps links that contain coordinates, `geo:` links and plain
 
 ## Installing
 
+Download the APK from the
+[latest release](https://github.com/TheScottBot/JFN/releases/latest) and open it
+on your phone. It needs Android 10 or later, and the Wahoo app with your ELEMNT
+already paired.
+
+### Building it yourself
+
 You need a JDK, the Android SDK with platform 37, and a phone with USB debugging
 on. Gradle fetches everything else.
 
@@ -39,8 +46,8 @@ on. Gradle fetches everything else.
 ANDROID_HOME="$HOME/Library/Android/sdk" ./gradlew installDebug
 ```
 
-This build is signed with your Android debug key. A build from another machine
-has a different key, so uninstall the old one first.
+This build is signed with your Android debug key. Android won't install it over a
+copy with a different key, such as the one from Releases, so uninstall that first.
 
 ### Release builds
 
@@ -117,8 +124,21 @@ version in `gradle/wrapper/gradle-wrapper.properties`:
 test/fdroid.sh
 ```
 
-For a new version, change `versionName` and `versionCode` in both
-`app/build.gradle.kts` and the recipe. The F-Droid job fails if they differ.
+### New versions
+
+1. Change `versionName` and `versionCode` in both `app/build.gradle.kts` and the
+   recipe. The F-Droid job fails if they differ.
+2. Add `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`. The rest of
+   the store listing is in the same folder.
+3. Commit, tag it `v<versionName>`, and build the signed app from that commit.
+4. Attach it to the GitHub release as `jfn-<versionName>.apk`. F-Droid publishes
+   that file only if it matches its own build.
+
+To check the match, with the released commit checked out:
+
+```bash
+COMPARE=yes test/fdroid.sh
+```
 
 ### Git hooks
 
