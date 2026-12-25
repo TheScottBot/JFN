@@ -1,0 +1,43 @@
+# Dependency updates. Security fixes come at once, as the repository's settings ask;
+# everything else once a month, a week or more after its release. Minor and patch
+# versions share one pull request, and major versions, likelier to need work, another.
+version: 2
+
+updates:
+  # Android's build tools, JUnit and the Gradle wrapper. A new wrapper version also
+  # needs changing in .github/workflows/ci.yml, or the F-Droid job fails.
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      gradle:
+        update-types: [minor, patch]
+      gradle-major:
+        update-types: [major]
+      gradle-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      actions:
+        update-types: [minor, patch]
+      actions-major:
+        update-types: [major]
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]

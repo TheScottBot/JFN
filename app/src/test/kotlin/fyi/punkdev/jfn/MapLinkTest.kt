@@ -1,5 +1,6 @@
 package fyi.punkdev.jfn
 
+import java.net.URL
 import kotlin.math.abs
 import org.junit.jupiter.api.Test
 
@@ -58,6 +59,23 @@ class MapLinkTest {
                 !MapLink.isGoogle("https://evilgoogle.com/"))
         check("uri", "wahooapp://import_route_from_location/locationToElemnt?lat=-0.000010&lng=5.000000" ==
                 MapLink.wahooUri(Point(-0.00001, 5.0)))
+    }
+
+    /** The only guard on what the app connects to, so every link it allows must really go to Google. */
+    @Test
+    fun `disguised links are not taken for Google`() {
+        listOf(
+            "https://google.com.evil.example/", "https://www.google.evil.com/", "https://google.co.evil/",
+            "https://google.zip/", "https://google.ab.cd/", "https://evil-google.com/", "https://evilgoo.gl/",
+            "https://google.com@evil.com/", "https://google.com:80@evil.com/", "https://a@evil.com@google.com/",
+            "https://evil.com\\@google.com/", "https://evil.com#@google.com/", "https://evil.com?@google.com/",
+            "https://evil.com%00.google.com/", "https://evil.com/https://google.com/",
+            "https://127.0.0.1/", "https://[::1]/", "https:///google.com/", "http://google.com/",
+        ).forEach { check("refuses $it", !MapLink.isGoogle(it)) }
+        listOf(
+            "https://google.com?@evil.com/", "https://google.com#@evil.com/", "https://evil.com:443@google.com/",
+            "https://evil.com%2f@google.com/",
+        ).forEach { check("$it goes to Google", MapLink.isGoogle(it) && URL(it).host == "google.com") }
     }
 
     @Test
